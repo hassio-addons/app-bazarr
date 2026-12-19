@@ -24,7 +24,7 @@ RUN \
     ffmpeg=8.1.4-r0 \
     mediainfo=26.01-r0 \
     py3-setuptools=82.0.1-r1 \
-    python3=3.14.10-r2 \
+    python3=3.14.11-r0 \
     unzip=6.0-r16 \
   \
   && curl -J -L -o /tmp/unrar.tar.gz \
