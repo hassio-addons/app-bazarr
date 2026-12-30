@@ -15,7 +15,7 @@ RUN \
     automake=1.18.1-r1 \
     build-base=0.5-r4 \
     linux-headers=7.0.0-r1 \
-    musl-dev=1.2.6-r3 \
+    musl-dev=1.2.6-r5 \
     py3-pip=26.1.2-r1 \
     python3-dev=3.14.11-r0 \
   \
