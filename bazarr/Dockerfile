@@ -10,48 +10,48 @@ ARG BAZARR_VERSION=1.6.3
 ARG UNRAR_VERSION=6.2.12
 # hadolint ignore=DL3003,DL3042
 RUN \
-  apk add --no-cache --virtual .build-dependencies \
-    autoconf=2.73-r0 \
-    automake=1.18.1-r1 \
-    build-base=0.5-r4 \
-    linux-headers=7.2.1-r0 \
-    musl-dev=1.2.6-r9 \
-    py3-pip=26.2.1-r1 \
-    python3-dev=3.14.11-r0 \
-  \
-  && apk add --no-cache \
-    7zip=26.06-r0 \
-    ffmpeg=9.1-r0 \
-    mediainfo=26.10-r0 \
-    py3-setuptools=84.0.0-r0 \
-    python3=3.14.11-r0 \
-    unzip=6.0-r16 \
-  \
-  && curl -J -L -o /tmp/unrar.tar.gz \
-      "https://www.rarlab.com/rar/unrarsrc-${UNRAR_VERSION}.tar.gz" \
-  && tar zxvf \
-      /tmp/unrar.tar.gz \
-      -C /tmp \
-  \
-  && cd /tmp/unrar \
-  && make \
-  && install -v -m755 unrar /usr/local/bin \
-  && cd - \
-  \
-  && curl -J -L -o /tmp/bazarr.zip \
-      "https://github.com/morpheus65535/bazarr/releases/download/v${BAZARR_VERSION}/bazarr.zip" \
-  && unzip \
-      /tmp/bazarr.zip \
-      -d /opt/bin \
-  \
-  && echo -e "PackageVersion=${BAZARR_VERSION}\nUpdateMethod=Docker\nBranch=master\nPackageAuthor=Home Assistant Community Apps" > "/opt/package_info" \
-  \
-  && cd /opt/bin \
-  && pip3 install -r requirements.txt \
-  \
-  && apk del --no-cache --purge .build-dependencies \
-  && rm -f -r \
-    /tmp/*
+    apk add --no-cache --virtual .build-dependencies \
+        autoconf=2.73-r0 \
+        automake=1.18.1-r1 \
+        build-base=0.5-r4 \
+        linux-headers=7.2.1-r0 \
+        musl-dev=1.2.6-r9 \
+        py3-pip=26.2.1-r1 \
+        python3-dev=3.14.11-r0 \
+    \
+    && apk add --no-cache \
+        7zip=26.06-r0 \
+        ffmpeg=9.1-r0 \
+        mediainfo=26.10-r0 \
+        py3-setuptools=84.0.0-r0 \
+        python3=3.14.11-r0 \
+        unzip=6.0-r16 \
+    \
+    && curl -J -L -o /tmp/unrar.tar.gz \
+        "https://www.rarlab.com/rar/unrarsrc-${UNRAR_VERSION}.tar.gz" \
+    && tar zxvf \
+        /tmp/unrar.tar.gz \
+        -C /tmp \
+    \
+    && cd /tmp/unrar \
+    && make \
+    && install -v -m755 unrar /usr/local/bin \
+    && cd - \
+    \
+    && curl -J -L -o /tmp/bazarr.zip \
+        "https://github.com/morpheus65535/bazarr/releases/download/v${BAZARR_VERSION}/bazarr.zip" \
+    && unzip \
+        /tmp/bazarr.zip \
+        -d /opt/bin \
+    \
+    && echo -e "PackageVersion=${BAZARR_VERSION}\nUpdateMethod=Docker\nBranch=master\nPackageAuthor=Home Assistant Community Apps" > "/opt/package_info" \
+    \
+    && cd /opt/bin \
+    && pip3 install -r requirements.txt \
+    \
+    && apk del --no-cache --purge .build-dependencies \
+    && rm -f -r \
+        /tmp/*
 
 # Copy root filesystem
 COPY rootfs /
